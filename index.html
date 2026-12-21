@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Trail - By RHD | 3D GPX Live Route & Video Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- MapLibre GL JS 4.7.1 UMD (works cleanly online & over file://) -->
+  <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l6-6 4 4 8-8" />
+          <path d="M17 7h4v4" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">My Trail <span>- By RHD</span></div>
+        <div class="brand-sub">3D GPX Flyover Studio</div>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="aspect-pills" role="group" aria-label="Rasio Video">
+        <button class="pill-btn active" data-aspect="16:9">16:9 YouTube</button>
+        <button class="pill-btn" data-aspect="9:16">9:16 Reels</button>
+        <button class="pill-btn" data-aspect="1:1">1:1 Feed</button>
+        <button class="pill-btn" data-aspect="full">Penuh</button>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btnToggleSidebar" class="btn btn-icon" title="Sembunyikan/Tampilkan Panel (H)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="9" y1="3" x2="9" y2="21" />
+        </svg>
+      </button>
+      <button id="btnUploadGpx" class="btn btn-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        Unggah GPX
+      </button>
+      <button id="btnTopExport" class="btn btn-primary btn-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <polygon points="23 7 16 12 23 17 23 7" />
+          <rect x="1" y="5" width="15" height="14" rx="2" />
+        </svg>
+        Buat Video
+      </button>
+    </div>
+  </header>
+
+  <input type="file" id="gpxFileInput" accept=".gpx,application/gpx+xml" class="hidden" />
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <!-- LEFT STUDIO SIDEBAR -->
+    <aside class="sidebar">
+      <nav class="tabs-bar">
+        <button class="tab-btn active" data-tab="data">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          Rute
+        </button>
+        <button class="tab-btn" data-tab="map">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+            <line x1="8" y1="2" x2="8" y2="18" />
+            <line x1="16" y1="6" x2="16" y2="22" />
+          </svg>
+          Peta 3D
+        </button>
+        <button class="tab-btn" data-tab="hud">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="18" height="7" rx="1" />
+          </svg>
+          Data HUD
+        </button>
+        <button class="tab-btn" data-tab="export">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Ekspor
+        </button>
+      </nav>
+
+      <div class="tabs-content">
+        <!-- TAB 1: RUTE / GPX -->
+        <section id="tab-data" class="tab-panel active">
+          <div id="dropZone" class="drop-zone">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fc4c02" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <strong>Klik atau tarik file .GPX ke sini</strong>
+            <span>Mendukung GPX dari Strava, Garmin, Coros, Komoot</span>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">
+              <span>Ringkasan Rute Aktif</span>
+              <button id="btnDownloadSampleGpx" class="btn btn-sm" style="padding:3px 7px;font-size:10px;">Unduh GPX Demo</button>
+            </div>
+            <div id="routeInfoName" class="route-summary-name">Memuat...</div>
+            <div id="routeInfoMeta" class="route-summary-meta">—</div>
+            <div class="stats-grid">
+              <div class="stat-mini">
+                <span>Total Jarak</span>
+                <strong id="statTotalDist">—</strong>
+              </div>
+              <div class="stat-mini">
+                <span>Total Tanjakan</span>
+                <strong id="statTotalEle">—</strong>
+              </div>
+              <div class="stat-mini">
+                <span>Durasi</span>
+                <strong id="statTotalDur">—</strong>
+              </div>
+              <div class="stat-mini">
+                <span>Avg Pace</span>
+                <strong id="statAvgPace">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Judul di Video (Opsional)</div>
+            <div>
+              <div class="field-label">Judul Aktivitas</div>
+              <input id="inputTitle" class="text-input" type="text" placeholder="Otomatis dari file GPX" />
+            </div>
+            <div>
+              <div class="field-label">Subjudul / Lokasi</div>
+              <input id="inputSubtitle" class="text-input" type="text" placeholder="Contoh: Jawa Timur • Trail Run" />
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Rute Demo Asli Indonesia</div>
+            <div class="demo-list">
+              <button class="demo-chip active" data-demo="bromo">
+                <strong>🌋 Gunung Bromo Trail</strong>
+                <small>Cemoro Lawang → Kawah Bromo • Jawa Timur</small>
+              </button>
+              <button class="demo-chip" data-demo="penanjakan">
+                <strong>⛰️ Penanjakan Ridge Loop</strong>
+                <small>Kaldera Tengger → Puncak Penanjakan • 2.770 mdpl</small>
+              </button>
+              <button class="demo-chip" data-demo="campuhan">
+                <strong>🌿 Campuhan Ridge Ubud</strong>
+                <small>Pura Gunung Lebah → Bangkiang Sidem • Bali</small>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: PETA 3D & KAMERA -->
+        <section id="tab-map" class="tab-panel">
+          <div class="section-card">
+            <div class="section-title">Gaya Peta Asli (100% Gratis)</div>
+            <div class="basemap-grid">
+              <button class="basemap-btn active" data-basemap="satellite">
+                <strong>Satelit 3D</strong>
+                <small>Esri World Imagery</small>
+              </button>
+              <button class="basemap-btn" data-basemap="topo">
+                <strong>Topografi</strong>
+                <small>Esri World Topo</small>
+              </button>
+              <button class="basemap-btn" data-basemap="dark">
+                <strong>Gelap Modern</strong>
+                <small>Carto Dark (Strava)</small>
+              </button>
+              <button class="basemap-btn" data-basemap="voyager">
+                <strong>Terang Minimal</strong>
+                <small>Carto Voyager</small>
+              </button>
+              <button class="basemap-btn" data-basemap="opentopo">
+                <strong>Trail / Gunung</strong>
+                <small>OpenTopoMap Kontur</small>
+              </button>
+              <button class="basemap-btn" data-basemap="osm">
+                <strong>OSM Standar</strong>
+                <small>OpenStreetMap</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Medan 3D (AWS Terrarium DEM)</div>
+            <label class="toggle-row">
+              <span>Aktifkan Elevasi Medan 3D Asli</span>
+              <input type="checkbox" id="toggleTerrain" class="switch" checked />
+            </label>
+            <label class="toggle-row">
+              <span>Bayangan Bukit (Hillshade)</span>
+              <input type="checkbox" id="toggleHillshade" class="switch" checked />
+            </label>
+            <div>
+              <div class="field-label">
+                <span>Ketinggian Ekstrusi 3D</span>
+                <span id="valExaggeration" class="val">1.5×</span>
+              </div>
+              <input id="rangeExaggeration" type="range" min="1.0" max="3.0" step="0.1" value="1.45" />
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Mode Kamera Animasi</div>
+            <div class="opt-grid-2">
+              <button class="opt-btn active" data-cam="cinematic">🎬 Sinematik 3D</button>
+              <button class="opt-btn" data-cam="chase">🏃 Drone Chase</button>
+              <button class="opt-btn" data-cam="orbit">🛸 Orbit Area</button>
+              <button class="opt-btn" data-cam="topdown">🗺️ Atas (2D)</button>
+            </div>
+            <div>
+              <div class="field-label">
+                <span>Sudut Kemiringan (Pitch)</span>
+                <span id="valPitch" class="val">58°</span>
+              </div>
+              <input id="rangePitch" type="range" min="0" max="76" step="1" value="58" />
+            </div>
+            <div>
+              <div class="field-label">
+                <span>Penyesuaian Zoom</span>
+                <span id="valZoomOffset" class="val">+0.0</span>
+              </div>
+              <input id="rangeZoomOffset" type="range" min="-2.0" max="2.0" step="0.1" value="0" />
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Gaya Garis Rute</div>
+            <div class="opt-grid-2">
+              <button class="opt-btn active" data-color-mode="solid">Warna Solid</button>
+              <button class="opt-btn" data-color-mode="elevation">Gradien Elevasi</button>
+              <button class="opt-btn" data-color-mode="pace">Gradien Pace</button>
+              <button class="opt-btn" data-color-mode="grade">Gradien Tanjakan</button>
+            </div>
+            <div class="swatch-row">
+              <button class="swatch-btn active" data-color="#FC4C02" style="background:#FC4C02" title="Strava Orange"></button>
+              <button class="swatch-btn" data-color="#0EA5E9" style="background:#0EA5E9" title="Electric Blue"></button>
+              <button class="swatch-btn" data-color="#10B981" style="background:#10B981" title="Emerald"></button>
+              <button class="swatch-btn" data-color="#F43F5E" style="background:#F43F5E" title="Rose Red"></button>
+              <button class="swatch-btn" data-color="#FACC15" style="background:#FACC15" title="Gold Yellow"></button>
+              <button class="swatch-btn" data-color="#A855F7" style="background:#A855F7" title="Neon Purple"></button>
+              <input id="routeColorPicker" class="color-picker" type="color" value="#FC4C02" title="Pilih warna kustom" />
+            </div>
+            <div>
+              <div class="field-label">
+                <span>Ketebalan Garis Rute</span>
+                <span id="valRouteWidth" class="val">5.5 px</span>
+              </div>
+              <input id="rangeRouteWidth" type="range" min="2.5" max="11" step="0.5" value="5.5" />
+            </div>
+            <div class="toggle-grid">
+              <label class="toggle-item">
+                <span>Efek Glow</span>
+                <input type="checkbox" id="toggleGlow" class="switch" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Rute Bayangan</span>
+                <input type="checkbox" id="toggleGhost" class="switch" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Pin Start/Finish</span>
+                <input type="checkbox" id="toggleStartFinish" class="switch" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Marker Tiap KM</span>
+                <input type="checkbox" id="toggleKmMarkers" class="switch" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: DATA HUD OVERLAY -->
+        <section id="tab-hud" class="tab-panel">
+          <div class="section-card">
+            <div class="section-title">Pilih Data yang Ditampilkan</div>
+            <div class="toggle-grid">
+              <label class="toggle-item">
+                <span>Judul Rute</span>
+                <input type="checkbox" id="toggleTitle" class="switch" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Watermark RHD</span>
+                <input type="checkbox" id="toggleWatermark" class="switch" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Jarak</span>
+                <input type="checkbox" id="toggleDistance" class="switch" checked />
+              </label>
+              <label class="toggle-item" id="wrapPace">
+                <span>Pace</span>
+                <input type="checkbox" id="togglePace" class="switch" checked />
+              </label>
+              <label class="toggle-item" id="wrapSpeed">
+                <span>Kecepatan</span>
+                <input type="checkbox" id="toggleSpeed" class="switch" />
+              </label>
+              <label class="toggle-item" id="wrapElevation">
+                <span>Elevasi</span>
+                <input type="checkbox" id="toggleElevation" class="switch" checked />
+              </label>
+              <label class="toggle-item" id="wrapEleGain">
+                <span>Total Tanjakan</span>
+                <input type="checkbox" id="toggleEleGain" class="switch" checked />
+              </label>
+              <label class="toggle-item" id="wrapDuration">
+                <span>Durasi</span>
+                <input type="checkbox" id="toggleDuration" class="switch" checked />
+              </label>
+              <label class="toggle-item" id="wrapGrade">
+                <span>Kemiringan (%)</span>
+                <input type="checkbox" id="toggleGrade" class="switch" />
+              </label>
+              <label class="toggle-item" id="wrapClock">
+                <span>Waktu Lokal</span>
+                <input type="checkbox" id="toggleClock" class="switch" />
+              </label>
+              <label class="toggle-item" id="wrapHr">
+                <span>Detak Jantung</span>
+                <input type="checkbox" id="toggleHr" class="switch" checked />
+              </label>
+              <label class="toggle-item" id="wrapCad">
+                <span>Kadens</span>
+                <input type="checkbox" id="toggleCad" class="switch" />
+              </label>
+              <label class="toggle-item" id="wrapElevChart">
+                <span>Grafik Elevasi</span>
+                <input type="checkbox" id="toggleElevChart" class="switch" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Progress Bar</span>
+                <input type="checkbox" id="toggleProgressBar" class="switch" checked />
+              </label>
+            </div>
+            <label class="toggle-row" style="margin-top:4px;">
+              <span>Kartu Ringkasan di Akhir Video</span>
+              <input type="checkbox" id="toggleOutro" class="switch" checked />
+            </label>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Tema Tampilan Overlay</div>
+            <div class="opt-grid-2">
+              <button class="opt-btn active" data-hud-theme="darkGlass">Dark Glass</button>
+              <button class="opt-btn" data-hud-theme="stravaNeon">Sporty Gelap</button>
+              <button class="opt-btn" data-hud-theme="lightClean">Minimal Putih</button>
+              <button class="opt-btn" data-hud-theme="transparent">Transparan</button>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Satuan & Mode Gerak</div>
+            <div class="field-label">Sistem Satuan</div>
+            <div class="opt-grid-2">
+              <button class="opt-btn active" data-unit="metric">Metrik (km, m)</button>
+              <button class="opt-btn" data-unit="imperial">Imperial (mi, ft)</button>
+            </div>
+            <div class="field-label" style="margin-top:4px;">Kecepatan Animasi</div>
+            <div class="opt-grid-2">
+              <button class="opt-btn active" data-anim-mode="distance">Konstan (Jarak)</button>
+              <button class="opt-btn" data-anim-mode="time">Asli (Waktu GPX)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: EKSPOR VIDEO -->
+        <section id="tab-export" class="tab-panel">
+          <div class="section-card">
+            <div class="section-title">Pengaturan Video</div>
+            <div>
+              <div class="field-label">
+                <span>Durasi Video Animasi</span>
+                <span id="valDuration" class="val">22 dtk</span>
+              </div>
+              <input id="rangeDuration" type="range" min="8" max="90" step="2" value="22" />
+            </div>
+
+            <div>
+              <div class="field-label">Rasio Frame</div>
+              <div class="opt-grid-2">
+                <button class="opt-btn active" data-aspect="16:9">16:9 Landscape</button>
+                <button class="opt-btn" data-aspect="9:16">9:16 Reels/TikTok</button>
+                <button class="opt-btn" data-aspect="1:1">1:1 Kotak</button>
+                <button class="opt-btn" data-aspect="full">Sesuai Layar</button>
+              </div>
+            </div>
+
+            <div class="opt-grid-2">
+              <div>
+                <div class="field-label">Resolusi</div>
+                <select id="selectRes" class="select-input">
+                  <option value="720p">720p HD (Cepat)</option>
+                  <option value="1080p" selected>1080p Full HD</option>
+                  <option value="4k">4K Ultra HD</option>
+                </select>
+              </div>
+              <div>
+                <div class="field-label">Frame Rate</div>
+                <select id="selectFps" class="select-input">
+                  <option value="30" selected>30 FPS</option>
+                  <option value="60">60 FPS (Halus)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-label">
+                <span>Format Output</span>
+                <span id="detectedFormatBadge" class="val">—</span>
+              </div>
+              <select id="selectFormat" class="select-input">
+                <option value="mp4" selected>Utamakan MP4 (jika didukung browser)</option>
+                <option value="webm">WebM HD (VP9 / VP8)</option>
+              </select>
+            </div>
+
+            <div class="format-note">
+              <strong>Tips hasil terbaik:</strong> Biarkan tab ini tetap aktif/terlihat selama proses perekaman agar animasi 3D terekam mulus. Gunakan peta <strong>Satelit 3D (Esri)</strong> atau <strong>Carto</strong> untuk dukungan ekspor video penuh.
+            </div>
+
+            <button id="btnExportVideo" class="btn btn-primary btn-block" style="padding:11px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" />
+              </svg>
+              Rekam &amp; Ekspor Video
+            </button>
+
+            <button id="btnSnapshot" class="btn btn-block">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              Unduh Snapshot Gambar (PNG)
+            </button>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- RIGHT 3D PREVIEW STAGE -->
+    <main id="stageWrapper" class="stage-wrapper">
+      <div class="stage-canvas-area">
+        <div id="viewportFrame" class="viewport-frame ratio-16-9">
+          <div id="map"></div>
+          <canvas id="hudCanvas"></canvas>
+
+          <button id="btnRecenterCam" class="recenter-pill hidden">
+            🎯 Kembali Ikuti Rute
+          </button>
+
+          <div id="mapLoadingOverlay" class="map-loading">
+            <div class="loading-box">
+              <div class="spinner"></div>
+              <div style="font-weight:700;font-size:14px;">Memuat Peta 3D &amp; Elevasi Asli...</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">AWS Terrarium DEM + Esri Satellite Imagery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM PLAYBACK CONTROLS -->
+      <footer class="playback-bar">
+        <div class="pb-controls">
+          <button id="btnRestart" class="btn btn-icon" title="Ulangi dari Start (R)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+          </button>
+
+          <button id="btnPlayPause" class="play-btn" title="Putar Animasi 3D (Space)">
+            <svg id="iconPlay" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <svg id="iconPause" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </button>
+
+          <button id="btnOverview" class="btn btn-icon" title="Lihat Seluruh Rute">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <span id="timeCurrentLabel" class="time-label">00:00</span>
+          <input id="timelineScrubber" class="timeline-scrubber" type="range" min="0" max="1000" value="0" />
+          <span id="timeTotalLabel" class="time-label">00:22</span>
+        </div>
+
+        <div class="pb-badge" id="liveDistMini">0.00 km</div>
+        <div class="pb-badge" id="progressLabel">0%</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- DRAG & DROP OVERLAY -->
+  <div class="drag-overlay">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fc4c02" stroke-width="2">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="17 8 12 3 7 8" />
+      <line x1="12" y1="3" x2="12" y2="15" />
+    </svg>
+    <h2 style="font-size:22px;font-weight:800;">Lepaskan file .GPX di sini</h2>
+    <p style="color:var(--text-muted);">Langsung tampil dalam mode 3D Live Route!</p>
+  </div>
+
+  <!-- EXPORT PROGRESS MODAL -->
+  <div id="exportModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Sedang Merekam Video 3D...</h3>
+      <p id="exportPhase" style="color:var(--text-muted);font-size:12.5px;">Menyiapkan peta 3D...</p>
+      <div class="progress-track">
+        <div id="exportProgressBar" class="progress-fill"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+        <span id="exportPercent" style="color:var(--accent);">0%</span>
+        <span id="exportEta" style="color:var(--text-muted);">Sisa waktu: —</span>
+      </div>
+      <p style="font-size:11px;color:var(--text-dim);">Mohon jangan menutup atau meminimalkan jendela browser hingga selesai.</p>
+      <button id="btnCancelExport" class="btn btn-block">Batalkan Perekaman</button>
+    </div>
+  </div>
+
+  <!-- EXPORT RESULT MODAL -->
+  <div id="exportResultModal" class="modal-backdrop hidden">
+    <div class="modal-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>Video Berhasil Dibuat! 🎉</h3>
+        <button id="btnCloseResult" class="btn btn-sm">Tutup</button>
+      </div>
+      <div id="resultMeta" style="font-size:12px;color:var(--text-muted);">—</div>
+      <video id="resultVideoPreview" class="result-video" controls playsinline></video>
+      <a id="btnDownloadVideo" class="btn btn-primary btn-block" download="my-trail.mp4" style="padding:11px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Unduh Video
+      </a>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- SCRIPTS (Classic global scripts: works on http:// AND direct file://!) -->
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="js/gpx-parser.js"></script>
+  <script src="js/map-engine.js"></script>
+  <script src="js/hud-renderer.js"></script>
+  <script src="js/video-exporter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
