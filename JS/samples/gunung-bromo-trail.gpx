@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="My Trail - By RHD" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1">
+  <metadata>
+    <name>Bromo Tengger Caldera Trail</name>
+    <desc>Rute lari &amp; jelajah 3D di Kaldera Tengger Gunung Bromo dari Cemoro Lawang menuju Lautan Pasir dan Kawah Bromo.</desc>
+    <time>2026-12-20T05:15:00Z</time>
+  </metadata>
+  <trk>
+    <name>Bromo Sunrise Trail Run</name>
+    <type>running</type>
+    <trkseg>
+      <trkpt lat="-7.92186" lon="112.96516"><ele>2215</ele><time>2026-12-20T05:15:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>122</gpxtpx:hr><gpxtpx:cad>76</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.92260" lon="112.96390"><ele>2201</ele><time>2026-12-20T05:16:30Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>128</gpxtpx:hr><gpxtpx:cad>80</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.92350" lon="112.96240"><ele>2178</ele><time>2026-12-20T05:18:10Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>133</gpxtpx:hr><gpxtpx:cad>83</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.92440" lon="112.96120"><ele>2150</ele><time>2026-12-20T05:19:45Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>136</gpxtpx:hr><gpxtpx:cad>84</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.92550" lon="112.95980"><ele>2132</ele><time>2026-12-20T05:21:20Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>138</gpxtpx:hr><gpxtpx:cad>86</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.92690" lon="112.95850"><ele>2120</ele><time>2026-12-20T05:22:55Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>141</gpxtpx:hr><gpxtpx:cad>87</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.92840" lon="112.95740"><ele>2114</ele><time>2026-12-20T05:24:35Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>144</gpxtpx:hr><gpxtpx:cad>88</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.93010" lon="112.95620"><ele>2112</ele><time>2026-12-20T05:26:15Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>147</gpxtpx:hr><gpxtpx:cad>88</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.93190" lon="112.95540"><ele>2115</ele><time>2026-12-20T05:27:55Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>149</gpxtpx:hr><gpxtpx:cad>88</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.93380" lon="112.95470"><ele>2122</ele><time>2026-12-20T05:29:40Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>152</gpxtpx:hr><gpxtpx:cad>87</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.93560" lon="112.95410"><ele>2134</ele><time>2026-12-20T05:31:35Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>155</gpxtpx:hr><gpxtpx:cad>86</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.93720" lon="112.95350"><ele>2158</ele><time>2026-12-20T05:33:40Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>161</gpxtpx:hr><gpxtpx:cad>83</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.93840" lon="112.95290"><ele>2190</ele><time>2026-12-20T05:36:10Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>166</gpxtpx:hr><gpxtpx:cad>79</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.93960" lon="112.95220"><ele>2236</ele><time>2026-12-20T05:39:05Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>172</gpxtpx:hr><gpxtpx:cad>74</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.94080" lon="112.95160"><ele>2278</ele><time>2026-12-20T05:42:10Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>176</gpxtpx:hr><gpxtpx:cad>71</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.94160" lon="112.95100"><ele>2312</ele><time>2026-12-20T05:45:15Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>179</gpxtpx:hr><gpxtpx:cad>69</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="-7.94240" lon="112.95020"><ele>2326</ele><time>2026-12-20T05:48:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>177</gpxtpx:hr><gpxtpx:cad>70</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
